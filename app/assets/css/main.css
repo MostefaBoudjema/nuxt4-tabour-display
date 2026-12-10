@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Tabour Brand Color Tokens */
+:root {
+  --tabour-blue: #2563eb;
+  --tabour-blue-dark: #3b82f6;
+  --tabour-cyan: #06b6d4;
+  --tabour-cyan-dark: #22d3ee;
+  --tabour-charcoal: #0f172a;
+  --tabour-slate: #64748b;
+}
+
+@theme inline {
+  --color-brand-blue: var(--tabour-blue);
+  --color-brand-blue-dark: var(--tabour-blue-dark);
+  --color-brand-cyan: var(--tabour-cyan);
+  --color-brand-cyan-dark: var(--tabour-cyan-dark);
+  --color-brand-charcoal: var(--tabour-charcoal);
+  --color-brand-slate: var(--tabour-slate);
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Hide scrollbars globally or utility class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

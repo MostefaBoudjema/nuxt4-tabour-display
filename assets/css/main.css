@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* ── Tabour Brand Tokens ─────────────────────────────────────────────── */
+@theme {
+  /* Blue — primary brand color (light mode default) */
+  --color-tabour-blue:          #2563eb;
+  --color-tabour-blue-50:       #eff6ff;
+  --color-tabour-blue-100:      #dbeafe;
+  --color-tabour-blue-200:      #bfdbfe;
+  --color-tabour-blue-300:      #93c5fd;
+  --color-tabour-blue-400:      #60a5fa;
+  --color-tabour-blue-500:      #3b82f6;
+  --color-tabour-blue-600:      #2563eb;
+  --color-tabour-blue-700:      #1d4ed8;
+  --color-tabour-blue-800:      #1e40af;
+  --color-tabour-blue-900:      #1e3a8a;
+  --color-tabour-blue-950:      #172554;
+
+  /* Cyan — accent color */
+  --color-tabour-cyan:          #06b6d4;
+  --color-tabour-cyan-50:       #ecfeff;
+  --color-tabour-cyan-100:      #cffafe;
+  --color-tabour-cyan-200:      #a5f3fc;
+  --color-tabour-cyan-300:      #67e8f9;
+  --color-tabour-cyan-400:      #22d3ee;
+  --color-tabour-cyan-500:      #06b6d4;
+  --color-tabour-cyan-600:      #0891b2;
+  --color-tabour-cyan-700:      #0e7490;
+  --color-tabour-cyan-800:      #155e75;
+  --color-tabour-cyan-900:      #164e63;
+  --color-tabour-cyan-950:      #083344;
+
+  /* Charcoal & Slate */
+  --color-tabour-charcoal:      #0f172a;
+  --color-tabour-slate:         #64748b;
+
+  /* Semantic design tokens */
+  --color-brand:                var(--color-tabour-blue);
+  --color-brand-hover:          var(--color-tabour-blue-700);
+  --color-accent:               var(--color-tabour-cyan);
+  --color-accent-hover:         var(--color-tabour-cyan-600);
+  --color-surface:              #ffffff;
+  --color-surface-secondary:    #f8fafc;
+  --color-text-primary:         var(--color-tabour-charcoal);
+  --color-text-secondary:       var(--color-tabour-slate);
+}
+
+/* ── Dark mode overrides ─────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* In dark mode, use the lighter shades for the brand colors */
+      --color-brand:             #3b82f6;   /* tabour-blue-dark */
+      --color-brand-hover:       var(--color-tabour-blue-400);
+      --color-accent:            #22d3ee;   /* tabour-cyan-dark */
+      --color-accent-hover:      var(--color-tabour-cyan-300);
+      --color-surface:           var(--color-tabour-charcoal);
+      --color-surface-secondary: #1e293b;
+      --color-text-primary:      #f8fafc;
+      --color-text-secondary:    var(--color-tabour-slate);
+    }
+  }
+
+  /* Class-based dark mode (e.g. <html class="dark">) */
+  .dark {
+    --color-brand:             #3b82f6;
+    --color-brand-hover:       var(--color-tabour-blue-400);
+    --color-accent:            #22d3ee;
+    --color-accent-hover:      var(--color-tabour-cyan-300);
+    --color-surface:           var(--color-tabour-charcoal);
+    --color-surface-secondary: #1e293b;
+    --color-text-primary:      #f8fafc;
+    --color-text-secondary:    var(--color-tabour-slate);
+  }
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Hide scrollbars globally or utility class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
